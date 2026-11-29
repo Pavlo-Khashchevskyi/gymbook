@@ -1,30 +1,9 @@
-import { useEffect, useState } from 'react';
-import { getMe, type MeResponse } from '../api/auth';
+import { Link } from 'react-router';
 import { useAuth } from '../auth/useAuth';
+import { INVITE_MANAGER_ROLES } from '../api/auth';
 
 export function CurrentUser() {
-  const [user, setUser] = useState<MeResponse | null>(null);
-  const { logout, token } = useAuth();
-
-  useEffect(() => {
-    if (!token) {
-      return;
-    }
-
-    const controller = new AbortController();
-
-    getMe(token, controller.signal)
-      .then(setUser)
-      .catch((err) => {
-        if (err.name !== 'AbortError') {
-          logout();
-        }
-      });
-
-    return () => {
-      controller.abort();
-    };
-  }, [token, logout]);
+  const { logout, user } = useAuth();
 
   if (!user) {
     return <p>Loading...</p>;
@@ -43,6 +22,12 @@ export function CurrentUser() {
       >
         Log out
       </button>
+
+      {INVITE_MANAGER_ROLES.includes(user.role) && (
+        <Link className="text-sm underline" to="/invites">
+          My invites
+        </Link>
+      )}
     </div>
   );
 }
