@@ -4,7 +4,7 @@ import { LoginPage } from './pages/LoginPage';
 import { HomePage } from './pages/HomePage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { InvitesPage } from './pages/InvitesPage';
-import { INVITE_ROLES } from './api/auth';
+import { INVITE_MANAGER_ROLES } from './api/auth';
 
 export function App() {
   return (
@@ -15,7 +15,7 @@ export function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<HomePage />} />
         </Route>
-        <Route element={<ProtectedRoute roles={INVITE_ROLES} />}>
+        <Route element={<ProtectedRoute roles={INVITE_MANAGER_ROLES} />}>
           <Route path="/invites" element={<InvitesPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useAuth } from '../auth/useAuth';
-import { INVITE_ROLES } from '../api/auth';
+import { INVITE_MANAGER_ROLES } from '../api/auth';
 
 export function CurrentUser() {
   const { logout, user } = useAuth();
@@ -23,7 +23,7 @@ export function CurrentUser() {
         Log out
       </button>
 
-      {INVITE_ROLES.includes(user.role) && (
+      {INVITE_MANAGER_ROLES.includes(user.role) && (
         <Link className="text-sm underline" to="/invites">
           My invites
         </Link>

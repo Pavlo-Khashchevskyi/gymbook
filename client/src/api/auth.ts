@@ -10,7 +10,7 @@ export interface LoginResponse {
   };
 }
 
-export const INVITE_ROLES: Role[] = ['trainer', 'admin'];
+export const INVITE_MANAGER_ROLES: Role[] = ['trainer', 'admin'];
 
 export async function login(
   email: string,
