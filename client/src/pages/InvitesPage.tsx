@@ -1,3 +1,12 @@
+import { Link } from 'react-router';
+
 export function InvitesPage() {
-  return <h2>My invites</h2>;
+  return (
+    <div>
+      <h1 className='text-2xl font-bold'>My invites</h1>
+      <Link className="text-sm underline" to="/">
+        Home
+      </Link>
+    </div>
+  );
 }
