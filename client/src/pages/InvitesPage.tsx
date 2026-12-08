@@ -24,13 +24,11 @@ export function InvitesPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setError(null);
     if (!token) {
       return;
     }
 
     const controller = new AbortController();
-    setIsLoading(true);
     getInvites(token, controller.signal)
       .then(setInvites)
       .catch((err) => {
