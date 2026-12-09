@@ -37,7 +37,7 @@ export async function createInvite(token: string): Promise<Invite> {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify({ role: 'client'})
+    body: JSON.stringify({ role: 'client' }),
   });
 
   const data = await res.json().catch(() => null);
