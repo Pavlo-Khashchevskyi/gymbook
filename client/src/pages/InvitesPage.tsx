@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { useAuth } from '../auth/useAuth';
 import { useEffect, useState } from 'react';
-import { getInvites, type Invite } from '../api/invites';
+import { createInvite, getInvites, type Invite } from '../api/invites';
 
 type InviteStatus = 'Used' | 'Expired' | 'Active';
 
@@ -22,6 +22,25 @@ export function InvitesPage() {
   const [invites, setInvites] = useState<Invite[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isCreating, setIsCreating] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
+
+  async function handleCreate() {
+    if (!token) return;
+    setIsCreating(true);
+    setCreateError(null);
+
+    try {
+      const newInvite = await createInvite(token);
+      setInvites((prev) => [newInvite, ...prev]);
+    } catch (err) {
+      setCreateError(
+        err instanceof Error ? err.message : 'Create invite error',
+      );
+    } finally {
+      setIsCreating(false);
+    }
+  }
 
   useEffect(() => {
     if (!token) {
@@ -51,6 +70,16 @@ export function InvitesPage() {
       <Link className="text-sm underline" to="/">
         Home
       </Link>
+
+      <button
+        type="button"
+        className="mt-4 block rounded border px-3 py-1 disabled:opacity-50"
+        onClick={handleCreate}
+        disabled={isCreating}
+      >
+        {isCreating ? 'Creating...' : 'Create invite'}
+      </button>
+      {createError && <p className="text-red-500">{createError}</p>}
 
       <div className="mt-4">
         {isLoading ? (

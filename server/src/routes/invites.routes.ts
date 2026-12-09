@@ -58,10 +58,6 @@ invitesRouter.post(
 
     await newInvite.save();
 
-    return res.status(201).json({
-      token: newInvite.token,
-      role: newInvite.role,
-      expiresAt: newInvite.expiresAt,
-    });
+    return res.status(201).json(newInvite);
   },
 );
