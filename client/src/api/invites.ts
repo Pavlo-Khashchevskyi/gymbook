@@ -29,3 +29,22 @@ export async function getInvites(
 
   return data;
 }
+
+export async function createInvite(token: string): Promise<Invite> {
+  const res = await fetch('/api/invites', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ role: 'client'})
+  });
+
+  const data = await res.json().catch(() => null);
+
+  if (!res.ok) {
+    throw new Error(data?.message ?? 'Server is unavailable, try again later');
+  }
+
+  return data;
+}
