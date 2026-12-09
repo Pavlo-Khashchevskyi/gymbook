@@ -24,6 +24,7 @@ export function InvitesPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   async function handleCreate() {
     if (!token) return;
@@ -39,6 +40,22 @@ export function InvitesPage() {
       );
     } finally {
       setIsCreating(false);
+    }
+  }
+
+  async function handleCopy(invite: Invite) {
+    const link = window.location.origin + '/register?token=' + invite.token;
+
+    try {
+      await navigator.clipboard.writeText(link);
+
+      setCopiedId(invite._id);
+
+      setTimeout(() => {
+        setCopiedId((current) => (current === invite._id ? null : current));
+      }, 2000);
+    } catch (err) {
+      console.error('Failed to copy invite link:', err);
     }
   }
 
@@ -90,15 +107,28 @@ export function InvitesPage() {
           <p>No invites yet</p>
         ) : (
           <ul className="space-y-2">
-            {invites.map((invite) => (
-              <li key={invite._id}>
-                <p>Role: {invite.role}</p>
-                <p>Status: {getInviteStatus(invite)}</p>
-                <p>
-                  Expires: {new Date(invite.expiresAt).toLocaleDateString()}
-                </p>
-              </li>
-            ))}
+            {invites.map((invite) => {
+              const status = getInviteStatus(invite);
+
+              return (
+                <li key={invite._id}>
+                  <p>Role: {invite.role}</p>
+                  <p>Status: {status}</p>
+                  <p>
+                    Expires: {new Date(invite.expiresAt).toLocaleDateString()}
+                  </p>
+                  {status === 'Active' && (
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(invite)}
+                      className="mt-2 rounded border px-3 py-1 hover:bg-gray-100"
+                    >
+                      {copiedId === invite._id ? 'Copied!' : 'Copy link'}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
