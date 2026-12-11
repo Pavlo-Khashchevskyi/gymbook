@@ -58,3 +58,38 @@ export async function getMe(
 
   return data;
 }
+
+export interface RegisterData {
+  token: string;
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+}
+
+export async function register(
+  registerData: RegisterData,
+): Promise<MeResponse & { firstName: string; lastName: string }> {
+  const { token, email, password, firstName, lastName } = registerData;
+  const res = await fetch('/api/auth/register', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      token,
+      email,
+      password,
+      firstName,
+      lastName,
+    }),
+  });
+
+  const data = await res.json().catch(() => null);
+
+  if (!res.ok) {
+    throw new Error(data?.message ?? 'Server is unavailable, try again later');
+  }
+
+  return data;
+}
