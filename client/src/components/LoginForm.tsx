@@ -1,6 +1,8 @@
 import { useActionState } from 'react';
 import { login } from '../api/auth';
 import { useAuth } from '../auth/useAuth';
+import { Button } from './ui/Button';
+import { Input } from './ui/Input';
 
 type State = {
   error: string | null;
@@ -8,10 +10,6 @@ type State = {
 };
 
 const initialState: State = { error: null, email: '' };
-
-const labelClass = 'flex flex-col gap-1 text-sm font-medium text-gray-700';
-const inputClass =
-  'rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900';
 
 export function LoginForm() {
   const { login: saveToken } = useAuth();
@@ -50,36 +48,27 @@ export function LoginForm() {
       className="w-full max-w-sm bg-white rounded-xl shadow-md p-6 flex flex-col gap-4"
     >
       <h1 className="text-xl font-semibold text-gray-900">Log in to GymBook</h1>
-      <label className={labelClass}>
-        Email
-        <input
-          type="email"
-          name="email"
-          required
-          defaultValue={state.email}
-          autoComplete="email"
-          className={inputClass}
-        />
-      </label>
 
-      <label className={labelClass}>
-        Password
-        <input
-          type="password"
-          name="password"
-          required
-          autoComplete="current-password"
-          className={inputClass}
-        />
-      </label>
+      <Input
+        label="Email"
+        type="email"
+        name="email"
+        required
+        defaultValue={state.email}
+        autoComplete="email"
+      />
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="w-full rounded-md bg-gray-900 py-2 text-white font-medium hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
-      >
+      <Input
+        label="Password"
+        type="password"
+        name="password"
+        required
+        autoComplete="current-password"
+      />
+
+      <Button type="submit" disabled={isPending} className="w-full">
         {isPending ? 'Logging in...' : 'Log in'}
-      </button>
+      </Button>
 
       {state.error && (
         <p role="alert" className="text-sm text-red-600">
