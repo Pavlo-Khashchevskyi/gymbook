@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router';
 import { register } from '../api/auth';
 import { useActionState } from 'react';
+import { Button } from './ui/Button';
+import { Input } from './ui/Input';
 
 type RegisterFormProps = { token: string };
 type State = {
@@ -16,10 +18,6 @@ const initialState: State = {
   firstName: '',
   lastName: '',
 };
-
-const labelClass = 'flex flex-col gap-1 text-sm font-medium text-gray-700';
-const inputClass =
-  'rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-900';
 
 export function RegisterForm({ token }: RegisterFormProps) {
   const navigate = useNavigate();
@@ -68,61 +66,43 @@ export function RegisterForm({ token }: RegisterFormProps) {
         Register for GymBook
       </h1>
 
-      <label className={labelClass}>
-        First Name
-        <input
-          type="text"
-          name="firstName"
-          required
-          defaultValue={state.firstName}
-          className={inputClass}
-          autoComplete="given-name"
-        />
-      </label>
+      <Input
+        label="First Name"
+        name="firstName"
+        required
+        defaultValue={state.firstName}
+        autoComplete="given-name"
+      />
 
-      <label className={labelClass}>
-        Last Name
-        <input
-          type="text"
-          name="lastName"
-          required
-          defaultValue={state.lastName}
-          className={inputClass}
-          autoComplete="family-name"
-        />
-      </label>
+      <Input
+        label="Last Name"
+        name="lastName"
+        required
+        defaultValue={state.lastName}
+        autoComplete="family-name"
+      />
 
-      <label className={labelClass}>
-        Email
-        <input
-          type="email"
-          name="email"
-          required
-          defaultValue={state.email}
-          autoComplete="email"
-          className={inputClass}
-        />
-      </label>
+      <Input
+        label="Email"
+        type="email"
+        name="email"
+        required
+        defaultValue={state.email}
+        autoComplete="email"
+      />
 
-      <label className={labelClass}>
-        Password
-        <input
-          type="password"
-          name="password"
-          required
-          autoComplete="new-password"
-          className={inputClass}
-          minLength={8}
-        />
-      </label>
+      <Input
+        label="Password"
+        type="password"
+        name="password"
+        required
+        autoComplete="new-password"
+        minLength={8}
+      />
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="w-full rounded-md bg-gray-900 py-2 text-white font-medium hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
-      >
+      <Button type="submit" disabled={isPending} className="w-full">
         {isPending ? 'Registering...' : 'Register'}
-      </button>
+      </Button>
 
       {state.error && (
         <p role="alert" className="text-sm text-red-600">

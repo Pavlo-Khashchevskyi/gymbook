@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useAuth } from '../auth/useAuth';
 import { useEffect, useState } from 'react';
 import { createInvite, getInvites, type Invite } from '../api/invites';
+import { Button } from '../components/ui/Button';
 
 type InviteStatus = 'Used' | 'Expired' | 'Active';
 
@@ -88,14 +89,16 @@ export function InvitesPage() {
         Home
       </Link>
 
-      <button
+      <Button
         type="button"
-        className="mt-4 block rounded border px-3 py-1 disabled:opacity-50"
+        variant="secondary"
+        className="mt-4 block"
         onClick={handleCreate}
         disabled={isCreating}
       >
         {isCreating ? 'Creating...' : 'Create invite'}
-      </button>
+      </Button>
+
       {createError && <p className="text-red-500">{createError}</p>}
 
       <div className="mt-4">
@@ -118,13 +121,14 @@ export function InvitesPage() {
                     Expires: {new Date(invite.expiresAt).toLocaleDateString()}
                   </p>
                   {status === 'Active' && (
-                    <button
+                    <Button
                       type="button"
+                      variant="secondary"
+                      className="mt-2"
                       onClick={() => handleCopy(invite)}
-                      className="mt-2 rounded border px-3 py-1 hover:bg-gray-100"
                     >
                       {copiedId === invite._id ? 'Copied!' : 'Copy link'}
-                    </button>
+                    </Button>
                   )}
                 </li>
               );

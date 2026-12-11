@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { useAuth } from '../auth/useAuth';
 import { INVITE_MANAGER_ROLES } from '../api/auth';
+import { Button } from './ui/Button';
 
 export function CurrentUser() {
   const { logout, user } = useAuth();
@@ -15,13 +16,9 @@ export function CurrentUser() {
         Logged in as {user.email} ({user.role})
       </span>
 
-      <button
-        type="button"
-        onClick={logout}
-        className="rounded-md bg-gray-900 px-4 py-2 text-white hover:bg-gray-700"
-      >
+      <Button type="button" onClick={logout}>
         Log out
-      </button>
+      </Button>
 
       {INVITE_MANAGER_ROLES.includes(user.role) && (
         <Link className="text-sm underline" to="/invites">
