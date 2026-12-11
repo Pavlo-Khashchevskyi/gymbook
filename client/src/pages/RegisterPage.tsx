@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router';
+import { RegisterForm } from '../components/RegisterForm';
 
 export function RegisterPage() {
   const [searchParams] = useSearchParams();
@@ -15,10 +16,5 @@ export function RegisterPage() {
     );
   }
 
-  return (
-    <div>
-      <h1 className="text-2xl font-bold">Create your account</h1>
-      <span>{token}</span>
-    </div>
-  );
+  return <RegisterForm token={token} />;
 }
