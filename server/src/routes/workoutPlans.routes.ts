@@ -53,3 +53,22 @@ workoutPlansRouter.post(
     return res.status(201).json(plan);
   },
 );
+
+workoutPlansRouter.get(
+  '/',
+  requireAuth,
+  requireRole('trainer', 'client'),
+  async (req, res) => {
+    const { user } = req;
+
+    if (!user) {
+      return res.status(401).json({ message: 'Unauthorized' });
+    }
+
+    const filter =
+      user.role === 'client' ? { clientId: user.id } : { trainerId: user.id };
+
+    const plans = await WorkoutPlan.find(filter).sort({ createdAt: -1 });
+    return res.json(plans);
+  },
+);
